@@ -1,0 +1,32 @@
+<%- include('layout', { body: `
+<div class="text-center mt-10 mb-16">
+<h1 class="text-4xl font-bold text-gray-800 mb-4">Вітаємо у BikeShop!</h1>
+<p class="text-lg text-gray-600 mb-10">Обирайте свій ідеальний двоколісний транспорт нижче.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto px-4">
+
+<a href="/order" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+<img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=800&auto=format&fit=crop" alt="Звичайний ровер" class="w-full h-72 object-cover">
+<div class="p-6">
+<h2 class="text-2xl font-bold text-gray-800 mb-2">Звичайний ровер</h2>
+<p class="text-gray-600 mb-6">Легка алюмінієва рама та класичний педальний привід. Ідеальний вибір для спорту, підтримки форми та прогулянок містом.</p>
+<span class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full md:w-auto">
+Замовити зараз
+</span>
+</div>
+</a>
+
+<a href="/order" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+<img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800&auto=format&fit=crop" alt="Електровелосипед" class="w-full h-72 object-cover">
+<div class="p-6">
+<h2 class="text-2xl font-bold text-gray-800 mb-2">Електровелосипед</h2>
+<p class="text-gray-600 mb-6">Потужний електромотор 500W та надійна Li-ion батарея. Долайте будь-які дистанції та підйоми без зайвих зусиль.</p>
+<span class="inline-block bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors w-full md:w-auto">
+Замовити зараз
+</span>
+</div>
+</a>
+
+</div>
+</div>
+` }) %>
