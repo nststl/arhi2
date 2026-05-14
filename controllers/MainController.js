@@ -1,5 +1,5 @@
 const { RegistrationFacade, pool } = require('../services/RegistrationFacade');
-const { Director, RegularBikeBuilder, EBikeBuilder } = require('../models/BikeBuilder');
+const { Director, validateConfiguratorForm } = require('../models/BikeBuilder');
 
 exports.renderIndex = (req, res) => res.render('index');
 exports.renderRegister = (req, res) => res.render('register');
@@ -51,21 +51,23 @@ exports.handleRegistration = async (req, res) => {
 
 exports.handleOrder = async (req, res) => {
     try {
-        const { email, bikeType } = req.body;
+        const validationError = validateConfiguratorForm(req.body);
+        if (validationError) {
+            return res.render('order', { error: validationError });
+        }
 
+        const { email } = req.body;
         const director = new Director();
-        let builder = bikeType === 'electric' ? new EBikeBuilder() : new RegularBikeBuilder();
-
-        const bike = director.constructBike(builder);
+        const bike = director.constructFromConfigurator(req.body);
 
         await pool.query(
             `INSERT INTO orders (user_email, bike_type, specifications) VALUES ($1, $2, $3)`,
             [email, bike.type, JSON.stringify(bike)]
         );
 
-        // Перенаправляємо в профіль, щоб клієнт відразу побачив своє нове замовлення
-        res.redirect(`/profile?email=${email}`);
+        res.redirect(`/profile?email=${encodeURIComponent(email)}`);
     } catch (error) {
+        console.error(error);
         res.render('order', { error: 'Помилка при оформленні замовлення' });
     }
 };

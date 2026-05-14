@@ -53,6 +53,9 @@
             <% } else { %>
                 <div class="space-y-4">
                     <% orders.forEach(function(order) { %>
+                        <% var spec = order.specifications;
+                           if (typeof spec === 'string') { try { spec = JSON.parse(spec); } catch (e) { spec = {}; } }
+                           if (!spec || typeof spec !== 'object') { spec = {}; } %>
                         <div class="border rounded-xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center bg-gray-50 hover:bg-white hover:shadow-md transition">
                             <div class="mb-4 md:mb-0">
                                 <p class="font-bold text-xl text-gray-800 mb-1">
@@ -60,11 +63,17 @@
                                 </p>
                                 <p class="text-sm text-gray-500">Дата оформлення: <%= new Date(order.created_at).toLocaleString('uk-UA') %></p>
                             </div>
-                            <div class="text-sm text-gray-700 bg-white p-3 rounded border w-full md:w-1/2">
-                                <p><span class="font-semibold">Рама:</span> <%= order.specifications.frame %></p>
-                                <p><span class="font-semibold">Мотор:</span> <%= order.specifications.motor %></p>
-                                <% if (order.specifications.battery) { %>
-                                    <p><span class="font-semibold">Батарея:</span> <%= order.specifications.battery %></p>
+                            <div class="text-sm text-gray-700 bg-white p-4 rounded border w-full md:w-3/5 space-y-1">
+                                <% if (spec.frame) { %><p><span class="font-semibold text-gray-900">Рама:</span> <%= spec.frame %></p><% } %>
+                                <% if (spec.motor) { %><p><span class="font-semibold text-gray-900">Мотор:</span> <%= spec.motor %></p><% } %>
+                                <% if (spec.battery) { %><p><span class="font-semibold text-gray-900">Батарея:</span> <%= spec.battery %></p><% } %>
+                                <% if (spec.wheelSize) { %><p><span class="font-semibold text-gray-900">Колеса:</span> <%= spec.wheelSize %></p><% } %>
+                                <% if (spec.fork) { %><p><span class="font-semibold text-gray-900">Вилка:</span> <%= spec.fork %></p><% } %>
+                                <% if (spec.brakes) { %><p><span class="font-semibold text-gray-900">Гальма:</span> <%= spec.brakes %></p><% } %>
+                                <% if (spec.handlebarType || spec.handlebarMaterial) { %>
+                                    <p><span class="font-semibold text-gray-900">Руль:</span>
+                                        <%= [spec.handlebarType, spec.handlebarMaterial].filter(Boolean).join(' · ') %>
+                                    </p>
                                 <% } %>
                             </div>
                         </div>

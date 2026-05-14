@@ -1,20 +1,155 @@
 <%- include('layout', { body: `
-<div class="max-w-md mx-auto bg-white p-8 rounded-lg shadow-md">
-<h2 class="text-2xl font-bold mb-6 text-gray-800">Замовлення велосипеда</h2>
+<div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+<h2 class="text-2xl font-bold mb-2 text-gray-800">Конструктор велосипеда</h2>
+<p class="text-gray-600 text-sm mb-6">Оберіть тип ровера, потім підберіть раму, колеса, руль та інші вузли. Для електро зʼявляться поля двигуна та батареї.</p>
 
-<form action="/order" method="POST" class="space-y-4">
+${typeof error !== 'undefined' ? `<div class="bg-red-100 text-red-700 p-3 rounded mb-4">${error}</div>` : ''}
+
+<form id="orderForm" action="/order" method="POST" class="space-y-6">
 <div>
-<label class="block text-gray-700">Ваш Email (для прив'язки замовлення)</label>
-<input type="email" name="email" class="w-full px-4 py-2 border rounded-lg" required>
+<label class="block text-gray-700 font-medium mb-1">Ваш email (привʼязка замовлення)</label>
+<input type="email" name="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
 </div>
-<div>
-<label class="block text-gray-700">Оберіть тип велосипеда</label>
-<select name="bikeType" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-<option value="regular">Звичайний ровер</option>
+
+<div class="border-t pt-4">
+<h3 class="text-lg font-semibold text-gray-800 mb-3">Тип</h3>
+<label class="block text-gray-700 mb-1">Тип велосипеда</label>
+<select id="bikeType" name="bikeType" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="regular">Звичайний (механічний)</option>
 <option value="electric">Електровелосипед</option>
 </select>
 </div>
-<button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">Створити замовлення</button>
+
+<div id="electricBlock" class="border rounded-lg p-4 bg-amber-50 border-amber-200 space-y-3 hidden">
+<h3 class="text-lg font-semibold text-amber-900 mb-1">Електропривід</h3>
+<div>
+<label class="block text-gray-800 mb-1">Потужність двигуна</label>
+<select id="motorPower" name="motorPower" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+<option value="">— оберіть —</option>
+<option value="250 Вт">250 Вт</option>
+<option value="350 Вт">350 Вт</option>
+<option value="500 Вт">500 Вт</option>
+<option value="750 Вт">750 Вт</option>
+<option value="1000 Вт">1000 Вт</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-800 mb-1">Батарея</label>
+<select id="battery" name="battery" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+<option value="">— оберіть —</option>
+<option value="36V 10.4Ah">36V 10.4Ah</option>
+<option value="48V 13Ah">48V 13Ah</option>
+<option value="48V 15Ah">48V 15Ah</option>
+<option value="48V 17.5Ah">48V 17.5Ah</option>
+<option value="52V 20Ah">52V 20Ah</option>
+</select>
+</div>
+</div>
+
+<div class="border-t pt-4">
+<h3 class="text-lg font-semibold text-gray-800 mb-3">Рама та хідова</h3>
+<div class="grid sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-gray-700 mb-1">Тип / матеріал рами</label>
+<select name="frame" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value="Алюмінієва легка (місто)">Алюмінієва легка (місто)</option>
+<option value="Алюмінієва MTB">Алюмінієва MTB</option>
+<option value="Стальна класична">Стальна класична</option>
+<option value="Стальна посилена">Стальна посилена</option>
+<option value="Карбонова (шосе / гравел)">Карбонова (шосе / гравел)</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-1">Діаметр коліс</label>
+<select name="wheelSize" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value='20"'>20"</option>
+<option value='24"'>24"</option>
+<option value='26"'>26"</option>
+<option value='27.5" (650B)'>27.5" (650B)</option>
+<option value='28" / 700C'>28" / 700C</option>
+<option value='29"'>29"</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-1">Вилка</label>
+<select name="fork" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value="Жорстка (rigid)">Жорстка (rigid)</option>
+<option value="Пружинна">Пружинна</option>
+<option value="Повітряна (XC)">Повітряна (XC)</option>
+<option value="Повітряно-масляна">Повітряно-масляна</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-1">Гальма</label>
+<select name="brakes" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value="V-brake (обідні)">V-brake (обідні)</option>
+<option value="Механічний диск">Механічний диск</option>
+<option value="Гідравлічний диск">Гідравлічний диск</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="border-t pt-4">
+<h3 class="text-lg font-semibold text-gray-800 mb-3">Кермо</h3>
+<div class="grid sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-gray-700 mb-1">Тип руля</label>
+<select name="handlebarType" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value="Прямий (flat)">Прямий (flat)</option>
+<option value="Райзер (riser)">Райзер (riser)</option>
+<option value="Шосейний (drop)">Шосейний (drop)</option>
+<option value="Батерфляй (trekking)">Батерфляй (trekking)</option>
+<option value="Кормовий (bullhorn)">Кормовий (bullhorn)</option>
+</select>
+</div>
+<div>
+<label class="block text-gray-700 mb-1">Матеріал руля</label>
+<select name="handlebarMaterial" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+<option value="">— оберіть —</option>
+<option value="Алюміній 6061">Алюміній 6061</option>
+<option value="Сталь">Сталь</option>
+<option value="Карбон">Карбон</option>
+<option value="Магнієвий сплав">Магнієвий сплав</option>
+</select>
+</div>
+</div>
+</div>
+
+<button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold">Оформити замовлення</button>
 </form>
 </div>
+
+<script>
+(function () {
+  function syncBikeType() {
+    var sel = document.getElementById('bikeType');
+    var electric = sel && sel.value === 'electric';
+    var block = document.getElementById('electricBlock');
+    var motor = document.getElementById('motorPower');
+    var bat = document.getElementById('battery');
+    if (block) block.classList.toggle('hidden', !electric);
+    if (motor) {
+      motor.disabled = !electric;
+      motor.required = !!electric;
+      if (!electric) { motor.selectedIndex = 0; }
+    }
+    if (bat) {
+      bat.disabled = !electric;
+      bat.required = !!electric;
+      if (!electric) { bat.selectedIndex = 0; }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var bt = document.getElementById('bikeType');
+    if (bt) bt.addEventListener('change', syncBikeType);
+    syncBikeType();
+  });
+})();
+</script>
 ` }) %>
